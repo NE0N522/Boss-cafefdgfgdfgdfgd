@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Меню • Аромат Кофе</title>
+
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+    <header id="header">
+        <div class="text-3xl">☕</div>
+        <div>
+            <h1 class="text-xl font-bold">Арома Кофе</h1>
+            <p class="text-sm opaciry-70">Меню • Доставка за 10 мин</p>
+        </div>
+    </header>
+
+    <div class="px-4 pt-4">
+        <div class="mb-6">
+            <h2 class="text-2xl font-bold">Добро пожаловать!</h2>
+            <p id="user-greeting" class="opacity-70">Выбирай любимые напитки</p>
+        </div>
+
+        <div id="categories" class="flex gap-2 overflow-x-auto pb-4 whitespace-nowrap"></div>
+
+        <div id="menu-list" class="grid grid-cols-2 gap-4"></div>
+    </div>
+
+    <div id="cart-bar" class="cart-bar hidden">
+        <div class="flex items-center justify-between">
+            <div>
+                <span class="text-sm opacity-70">в корзине</span>
+                <span id="cart-count" class="font-bold text-lg ml-1">0 товаров</span>
+            </div>
+            <div>
+                <span id="cart-total" class="font-bold text-2xl">0 som</span>
+            </div>
+            <button onclick="showOrderModal()"
+                class="bg-[var(--tg-theme-button-color)] text-white px-8 py-3 rounded-2xl font-medium">Оформить →
+            </button>
+        </div>
+    </div>
+
+    <div id="order-modal" class="hidden fixed inset-0 bg-black/80 flex items-end z-50">
+        <div class="bg-[var(--tg-theme-bg-color)] w-full rounded-t-3xl p-6 max-h-[85vh] overflow-auto">
+            <h3 class="text-2xl font-bold mb-4">Ваш заказ:</h3>
+            <div id="modal-cart-items" class="space-y-4 mb-6"></div>
+
+            <div class="flex justify-between text-xl mb-8">
+                <span>Итого:</span>
+                <span id="modal-total" class="font-bold"></span>
+            </div>
+
+            <button onclick="placeOrder()"
+                class="w-full bg-[var(--tg-theme-button-color)] py-4 rounded-2xl text-xl font-medium mb-3">Подтвердить
+                заказ
+            </button>
+            <button onclick="hideOrderModal()" class="w-full text-[var(--tg-theme-button-color)] py-4 text-lg">
+                Изменить заказ
+            </button>
+        </div>
+    </div>
+
+    <script type="module" src="./main.js"></script>
+</body>
+
+</html>
